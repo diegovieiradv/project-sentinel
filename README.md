@@ -2,6 +2,11 @@
 
 Aplicação multi-tenant que monitora serviços HTTP, agrega métricas históricas, avalia regras de alerta e conduz o ciclo de vida de incidentes — com autenticação stateless, isolamento por organização e RBAC por papel.
 
+
+**[Prévia da interface](https://project-sentinel-kohl.vercel.app/)** · **[Como rodar localmente](#como-subir-o-ambiente)** · **[Arquitetura](docs/architecture-foundation.md)**
+
+Para conhecer o projeto, siga o fluxo **monitor HTTP → regra de alerta → incidente**. A prévia pública mostra a interface; o passo a passo local sobe os componentes necessários para testar o fluxo completo.
+
 ---
 
 ## Apresentação e objetivo do projeto
@@ -16,7 +21,7 @@ O objetivo do projeto é cobrir o ciclo completo dentro de um único sistema:
 4. **responder** — abrir, acompanhar e resolver incidentes com linha do tempo imutável, manualmente ou por automação a partir de um alerta;
 5. **sintetizar** — apresentar um dashboard operacional por projeto com saúde dos serviços, alertas ativos, incidentes abertos e atividade recente.
 
-Tudo é escopo de uma **organização (tenant)**: usuários, papéis e dados nunca vazam entre organizações.
+Os recursos de negócio são organizados por **organização (tenant)**. O backend aplica isolamento entre organizações e permissões por papel, com cenários cobertos nos testes de integração.
 
 ## Problemas que a plataforma resolve
 
@@ -386,10 +391,10 @@ cd backend && mvn clean test
 | Homologação final (P18) | **APTO COM RESSALVAS** — fluxo completo executado, 12/12 migrations, isolamento/RBAC/SSRF aprovados, `ERROR=0` | [docs/homologation-readiness.md](docs/homologation-readiness.md) |
 | Etapa Pós-Roadmap 01 (a11y + suíte E2E) | **APROVADO COM RESSALVAS** — 14/14 E2E (42/42 estáveis), correções A11Y-01/02/03 | [docs/frontend-e2e.md](docs/frontend-e2e.md) |
 | Etapa 02.1 (headers, rate limiting, fail-fast de produção) | **concluída** | [docs/operational-security.md](docs/operational-security.md) |
-| Etapa 02.2 (CI no GitHub Actions) | **preparada localmente, NÃO ativada** — o workflow existe e foi validado, mas o repositório não tem remote: zero execuções no GitHub | [docs/continuous-integration.md](docs/continuous-integration.md) |
+| Etapa 02.2 (CI no GitHub Actions) | **workflow versionado** — observe os gatilhos e o status no GitHub Actions; o arquivo da branch `ui-ux-v2` configura push e pull request para `main` | [docs/continuous-integration.md](docs/continuous-integration.md) |
 | Etapa 02.3 (backup/restore) | **exercitado e validado** localmente (sem backup agendado) | [docs/database-backup-restore.md](docs/database-backup-restore.md) |
 | Baseline de testes | backend **867/0/0** · frontend **217/217** · E2E **14/14** | execuções registradas nos relatórios e nos docs |
-| Checklist de produção | **APTO COM RESSALVAS** — provedor de hospedagem **não escolhido** (decisão do responsável) | [docs/production-checklist.md](docs/production-checklist.md) |
+| Checklist de produção | **APTO COM RESSALVAS** — a prévia da interface está publicada; a operação do ambiente completo não foi validada por essa prévia | [docs/production-checklist.md](docs/production-checklist.md) |
 
 ### Limitações e pendências conhecidas
 
@@ -405,7 +410,7 @@ cd backend && mvn clean test
 
 **Limitações operacionais verificadas:**
 
-- **CI não ativada**: `.github/workflows/ci.yml` está pronto e validado (`actionlint`), mas sem remote não há nenhuma execução remota nem required checks.
+- **CI:** o [workflow versionado](.github/workflows/ci.yml) tem jobs de backend, frontend e E2E. Consulte a [aba Actions](https://github.com/diegovieiradv/project-sentinel/actions) para confirmar execuções; a presença do arquivo não comprova um check verde.
 - **Rate limiting por instância** (em memória, `ConcurrentHashMap`) — não é global entre réplicas; identificação de cliente usa `X-Forwarded-For` sem validar a origem do proxy.
 - **CSP com `unsafe-inline`** (necessário para Tailwind/Next.js) e **HSTS só efetivo atrás de HTTPS** — em produção a recomendação é emitir/reforçar CSP e HSTS no reverse proxy.
 - **Rotação de `JWT_SECRET` sem downtime não existe**: trocar o segredo invalida todos os tokens emitidos.
