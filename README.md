@@ -391,7 +391,7 @@ cd backend && mvn clean test
 | Homologação final (P18) | **APTO COM RESSALVAS** — fluxo completo executado, 12/12 migrations, isolamento/RBAC/SSRF aprovados, `ERROR=0` | [docs/homologation-readiness.md](docs/homologation-readiness.md) |
 | Etapa Pós-Roadmap 01 (a11y + suíte E2E) | **APROVADO COM RESSALVAS** — 14/14 E2E (42/42 estáveis), correções A11Y-01/02/03 | [docs/frontend-e2e.md](docs/frontend-e2e.md) |
 | Etapa 02.1 (headers, rate limiting, fail-fast de produção) | **concluída** | [docs/operational-security.md](docs/operational-security.md) |
-| Etapa 02.2 (CI no GitHub Actions) | **workflow versionado** — observe os gatilhos e o status no GitHub Actions; o arquivo da branch `ui-ux-v2` configura push e pull request para `main` | [docs/continuous-integration.md](docs/continuous-integration.md) |
+| Etapa 02.2 (CI no GitHub Actions) | **workflow versionado** — observe os gatilhos e o status no GitHub Actions; o workflow configura push e pull request para `main` e `ui-ux-v2` | [docs/continuous-integration.md](docs/continuous-integration.md) |
 | Etapa 02.3 (backup/restore) | **exercitado e validado** localmente (sem backup agendado) | [docs/database-backup-restore.md](docs/database-backup-restore.md) |
 | Baseline de testes | backend **867/0/0** · frontend **217/217** · E2E **14/14** | execuções registradas nos relatórios e nos docs |
 | Checklist de produção | **APTO COM RESSALVAS** — a prévia da interface está publicada; a operação do ambiente completo não foi validada por essa prévia | [docs/production-checklist.md](docs/production-checklist.md) |
